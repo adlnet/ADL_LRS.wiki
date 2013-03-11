@@ -7,3 +7,4 @@ Here's a quick example of using south with the LRS (It is installed with the set
 1. Make your change to the field(s) in models.py
 1. Then run `python manage.py schemamigration lrs --auto` to apply your changes to the migration. 
 1. Afterwards simply run `python manage.py migrate lrs` to apply the changes.
+1. May have to run `python manage.py syncdb --migrate`
