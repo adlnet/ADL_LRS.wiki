@@ -4,6 +4,6 @@ Here's a quick example of using south with the LRS (It is installed with the set
 
 1. Run `python manage.py syncdb` The first time it is ran it loads the South table in the database.
 1. After it is added, run `python manage.py convert_to_south lrs` to create your migration schema.
-1. To add/edit a model field, make your change to the field in models.py
+1. Make your change to the field(s) in models.py
 1. Then run `python manage.py schemamigration lrs --auto` to apply your changes to the migration. 
 1. Afterwards simply run `python manage.py migrate lrs` to apply the changes.
