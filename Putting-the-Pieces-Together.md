@@ -16,4 +16,4 @@ or
 
 ### Production
 
-Nginx is a high-performance HTTP server and reverse proxy, as well as an IMAP/POP3 proxy server that in this case will be used for serving our static files. For more information on using Nginx with Django and Gunicorn, visit our Nginx page.
+Nginx is a high-performance HTTP server and reverse proxy, as well as an IMAP/POP3 proxy server that in this case will be used for serving our static files. For more information on using Nginx with Django and Gunicorn, visit our Nginx [page](https://github.com/adlnet/ADL_LRS/wiki/Using-Nginx-for-Production).
