@@ -2,15 +2,16 @@ Once supervisor is running, you'll want to install Nginx (make sure the user you
 
 `sudo apt-get install nginx` 
 
-Open the Nginx configuration file located at /etc/nginx/nginx.conf
-Make sure these two lines are in the http section:
+Open the Nginx configuration file located at `/etc/nginx/nginx.conf`
 
+Make sure these two lines are in the http section:
 ```
 include /etc/nginx/conf.d/*.conf;
 include /etc/nginx/sites-enabled/*;
 ```
 
-Save the file and open the default configuration file located at /etc/nginx/conf.d/default
+Save the file and open the default configuration file located at `/etc/nginx/conf.d/default.conf`
+
 Here is what a basic configuration will look like:
 ```
 #
@@ -50,5 +51,8 @@ server {
 ```
 
 Restart Nginx `sudo service nginx restart`
-Now you should be able to go to http://localhost:<port>/xapi and be able to view your LRS with full CSS that is being served by Nginx.
-**NOTE:** This is a basic configuration. We highly recommend using https for security reasons. More on using SSL/https with Nginx can be found [here](http://nginx.org/en/docs/http/configuring_https_servers.html). More in-depth installation instructions for it will be coming soon.
+
+Now you should be able to go to `http://localhost:<port>/xapi` and be able to view your LRS with full CSS that is being served by Nginx.
+
+**NOTE:** This is a basic configuration. We highly recommend using https for security reasons. More on using SSL/https with Nginx can be found [here](http://nginx.org/en/docs/http/configuring_https_servers.html).
+More in-depth installation instructions for it will be coming soon.
