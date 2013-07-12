@@ -29,11 +29,9 @@ server {
 
     access_log /path/to/lrslogs/nginx_access.log;
     error_log /path/to/lrslogs/nginx_error.log;
-
-    client_max_body_size 2M; #whatever limit you want to put on incoming request body sizes
-
     location / {
         try_files $uri @proxy_to_lrs;
+        client_max_body_size 2M; #whatever limit you want to put on incoming request body sizes
     }
 
     location @proxy_to_lrs {
