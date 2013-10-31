@@ -1,6 +1,8 @@
 ### uWSGI
 To setup uWSGI:
+
 1. Move the lrs1_uwsgi.ini, lrs2_uwsgi.ini, and lrs3_uwsgi.ini files to /etc/uwsgi/vassals
+
 2. Create and Upstart script:
 ```
 description     "lrs"
@@ -13,7 +15,7 @@ respawn
 exec /path/to/virtualenv/bin/uwsgi --emperor /etc/uwsgi/vassals
 ```
 
-3. If your server ever goes down, uWSGI will automatically start now and can be stopped and started:
+If your server ever goes down, uWSGI will automatically start now and can be stopped and started:
 ```
 sudo start lrs
 sudo stop lrs
