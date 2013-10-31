@@ -14,7 +14,7 @@ or
 
 `python manage.py run_gunicorn` - Gunicorn 'Green Unicorn' is a Python WSGI HTTP Server for UNIX. This command is essentially what Supervisor runs. It starts the server on the local machine and by default runs on port 8000 on the IP address 127.0.0.1. You can pass in an IP Address and port number explicitly. This will NOT serve your static files.
 
-### Gunicorn
+### Gunicorn vs uWSGI
 As described above we use Gunicorn with Supervisor for testing purposes only. If you're looking to have more of a production environment, we recommend running uWSGI in Emperor mode and having Nginx listen for that.
 
 ### Production
