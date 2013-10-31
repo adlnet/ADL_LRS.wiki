@@ -1,3 +1,25 @@
+### uWSGI
+To setup uWSGI:
+1. Move the lrs1_uwsgi.ini, lrs2_uwsgi.ini, and lrs3_uwsgi.ini files to /etc/uwsgi/vassals
+2. Create and Upstart script:
+```
+description     "lrs"
+
+start on runlevel [2345]
+stop on runlevel [!2345]
+
+respawn
+
+exec /path/to/virtualenv/bin/uwsgi --emperor /etc/uwsgi/vassals
+```
+
+3. If your server ever goes down, uWSGI will automatically start now and can be stopped and started:
+```
+sudo start lrs
+sudo stop lrs
+```
+
+### Nginx
 Once uWSGI is running, you'll want to install Nginx (make sure the user you're using is in the sudoers file for these steps):
 
 `sudo apt-get install nginx` 
