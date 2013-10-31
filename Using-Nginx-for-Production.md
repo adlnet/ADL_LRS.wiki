@@ -1,4 +1,4 @@
-Once supervisor is running, you'll want to install Nginx (make sure the user you're using is in the sudoers file for these steps):
+Once uWSGI is running, you'll want to install Nginx (make sure the user you're using is in the sudoers file for these steps):
 
 `sudo apt-get install nginx` 
 
