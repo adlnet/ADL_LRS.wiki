@@ -1,9 +1,35 @@
 ### uWSGI
 To setup uWSGI:
 
-1. Move the lrs1_uwsgi.ini, lrs2_uwsgi.ini, and lrs3_uwsgi.ini files to /etc/uwsgi/vassals
+1. Create a directory to keep your uWSGI .ini files (uWSGI Emperor refers to them as vassals). In this example we'll create it at ```/etc/uwsgi/vassals``` 
 
-2. Create and Upstart script:
+2. Here is an example uwsgi .ini file that you can copy and paste into a file (lets call it lrs_uwsgi.ini) in the ```/etc/uwsgi/vassals``` directory:
+
+```shell
+[uwsgi]
+
+# Django-related settings
+# the base directory of django project
+chdir = /path/to/ADL_LRS
+# Django's wsgi file
+module = adl_lrs.wsgi:application
+env = DJANGO_SETTINGS_MODULE = adl_lrs.settings
+# virtualenv path
+home = /path/to/virtualenv
+enable-threads = true
+workers = 5
+processes = 5
+harakiri = 10
+vacuum = true
+master = true
+http-socket = :8000
+daemonize = /path/to/lrs_uwsgi.log
+```
+NOTE: These are just example parameters you can set in the file. Include whatever parameters you need to for your system. A list of uWSGI config parameters can be found here [here](http://uwsgi-docs.readthedocs.org/en/latest/Options.html). Also, if you want to run multiple uWSGI instances, create a file for each one but make sure you change the http-socket parameter in each one and make sure they are all in the same directory. Your Nginx upstream section will have to also be adjusted to listen for each instance.
+
+### Upstart
+
+1. Create an Upstart script:
 ```
 description     "lrs"
 
@@ -37,7 +63,7 @@ include /etc/nginx/sites-enabled/*;
 Save the file and open the default configuration file located at `/etc/nginx/conf.d/default.conf`
 
 Here is what a basic configuration will look like:
-```
+```shell
 #
 # The default server
 #
