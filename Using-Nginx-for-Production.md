@@ -29,7 +29,7 @@ NOTE: These are just example parameters you can set in the file. Include whateve
 
 ### Upstart
 
-1. Create an Upstart script:
+Create an Upstart script:
 ```
 description     "lrs"
 
