@@ -15,7 +15,7 @@ when running "fab setup_lrs"
 
 
 ##### Possible Solution: 
- Changing the "MAX_URL_LENGTH = 2083" to "MAX_URL_LENGTH = 255" in  ADL_LRS/oauth_provider/consts.py works, but not sure if it actually require more than 255 since this MAX_URL_LENGTH is used by lot of models in model.py, if 2083 is actually required you have to change all feilds in mysql database which has varchar(255) to varchar(2083) and setting storage engine to MyISAM,  after they are created succesfuly by setup.py with value 255.
+ Changing the "MAX_URL_LENGTH = 2083" to "MAX_URL_LENGTH = 255" in  ADL_LRS/oauth_provider/consts.py works, but not sure if it actually require more than 255 since this MAX_URL_LENGTH is used by lot of models in model.py, if 2083 is actually required you have to change all feilds in mysql database which has varchar(255) to varchar(1000) and setting storage engine to MyISAM,  after they are created succesfuly by setup.py with value 255.
 
 
 
