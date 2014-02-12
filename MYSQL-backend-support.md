@@ -44,9 +44,13 @@ After starting the LSR app and generating some statements into LRS using LMS (Sa
 ##### Cause: 
 MySQL don’t optimize nested queries well.
 ##### Solution: 
- Forcing execution of the first query "idlist" using function list()  fixed this.
+In file ADL_LRS/lrs/views.py, forcing execution of the first query "idlist" using function list()  fixed this.
  Below is the diff for the fix .
 
+		diff --git a/lrs/views.py b/lrs/views.py
+		index a95bb35..cad6e93 100644
+		--- a/lrs/views.py
+		+++ b/lrs/views.py
 		@@ -270,7 +270,7 @@ def my_statements(request):
 	         idlist = page.object_list
 	         if idlist.count() > 0:
