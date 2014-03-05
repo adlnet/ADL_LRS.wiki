@@ -20,7 +20,7 @@ when running "fab setup_lrs"
 
 
 #### Issue 2: 
-After starting the LSR app and generating some statements into LRS using LMS (Sakai). When tried to view the statements below error occurs. 
+After starting the LRS app and generating some statements into LRS using LMS (Sakai). When tried to view the statements below error occurs. 
 
 	20xx-xx-xx 15:29:31,793 [ERROR] django.request: Internal Server Error: /xAPI/me/statements/Traceback (most recent call last):
 	   File "/home/adllrs/lrs/env/local/lib/python2.7/site-packages/django/core/handlers/base.py", line 111, in get_response response = callback(request, *callback_args, **callback_kwargs)
