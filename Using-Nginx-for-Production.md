@@ -60,7 +60,7 @@ include /etc/nginx/conf.d/*.conf;
 include /etc/nginx/sites-enabled/*;
 ```
 
-Save the file and open the default configuration file located at `/etc/nginx/conf.d/default.conf`
+Save the file and open the default configuration file located at `/etc/nginx/conf.d/default.conf`  or `/etc/nginx/sites-enabled/default`
 
 Here is what a basic configuration will look like:
 ```shell
