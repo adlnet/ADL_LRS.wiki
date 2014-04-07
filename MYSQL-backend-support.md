@@ -17,7 +17,7 @@ when running "fab setup_lrs"
 ##### Possible Solution: 
  Changing the "MAX_URL_LENGTH = 2083" to "MAX_URL_LENGTH = 255" in  ADL_LRS/oauth_provider/consts.py works, but not sure if it actually require more than 255 since this MAX_URL_LENGTH is used by lot of models in model.py, if 2083 is actually required you have to change all fields in MySQL database which has varchar(255) to varchar(1000) and setting storage engine to MyISAM,  after they are created successfully by setup.py with value 255.
 
-Update: Some of the fields are used as index and unique MYSQL will not allow unique columns with more than 255, so to make storing possible set unique key size to 255 and changing the column type to TEXT will only only checks first 255 chars for unique, ( this is not perfect solution, but to achieve url with more than 255 to be stored and have at least  minimum unique constraint this is the only possible way. But for indexing on text fields you can use FULLTEXT index for the TEXT based column indexing.
+Update: Some of the fields are used as index and unique MYSQL will not allow unique columns with more than 255, so to make storing possible set unique key size to 255 and changing the column type to TEXT will only only checks first 255 chars for unique ( this is not perfect solution, but to achieve url with more than 255 to be stored and have at least  minimum unique constraint this is the only possible way) or you can have a trigger before insert which checks for unique. But for indexing on text fields you can use FULLTEXT index for the TEXT based column indexing.
 
 
 
