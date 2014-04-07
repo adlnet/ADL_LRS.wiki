@@ -1,4 +1,4 @@
-At Marist College we are trying to setup LRS using MySQL back-end instead of postgres since we use MySQL a lot for other applications like Sakai (LMS) it would be better if we use MySQL since we have resource who's expertise is mainly in MySQL. Since Django supports MySQL, we did tried to change the back-end and so far below are the issues we found and fixed to make it work. 
+At Marist College we are trying to setup LRS using MySQL back-end instead of PostgreSQL since we use MySQL a lot for other applications like Sakai (LMS) it would be better if we use MySQL since we have resource who's expertise is mainly in MySQL. Since Django supports MySQL, we did tried to change the back-end and so far below are the issues we found and fixed to make it work. 
 
 Extra steps before "fab setup_lrs" command
 
@@ -15,7 +15,9 @@ when running "fab setup_lrs"
 
 
 ##### Possible Solution: 
- Changing the "MAX_URL_LENGTH = 2083" to "MAX_URL_LENGTH = 255" in  ADL_LRS/oauth_provider/consts.py works, but not sure if it actually require more than 255 since this MAX_URL_LENGTH is used by lot of models in model.py, if 2083 is actually required you have to change all feilds in mysql database which has varchar(255) to varchar(1000) and setting storage engine to MyISAM,  after they are created succesfuly by setup.py with value 255.
+ Changing the "MAX_URL_LENGTH = 2083" to "MAX_URL_LENGTH = 255" in  ADL_LRS/oauth_provider/consts.py works, but not sure if it actually require more than 255 since this MAX_URL_LENGTH is used by lot of models in model.py, if 2083 is actually required you have to change all fields in MySQL database which has varchar(255) to varchar(1000) and setting storage engine to MyISAM,  after they are created successfully by setup.py with value 255.
+
+Update: Some of the fields are used as index and unique MYSQL will not allow unique columns with more than 255, so to make storing possible set unique key size to 255 and changing the column type to TEXT will only only checks first 255 chars for unique, ( this is not perfect solution, but to achieve url with more than 255 to be stored and have at least  minimum unique constraint this is the only possible way. But for indexing on text fields you can use FULLTEXT index for the TEXT based column indexing.
 
 
 
