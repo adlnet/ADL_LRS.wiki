@@ -1,10 +1,12 @@
 In one of the newer, larger commits (236dfa9f8ed5da3c624b2d0dc4d93f4cfa10552f) we changed a sizable chunk of the LRS codebase. This page is here to help those who want to update their code and want to keep all existing data in their database. Please use this, as well as the official South [pages](http://south.readthedocs.org/en/latest/tutorial/part1.html).
 
+_**NOTE:** Before you perform any of these steps first remove any activity objects in the DB that have an empty authorization (if you have HTTP auth turned on._
+
 1. Stop the LRS and install the south application
 2. Run `python manage.py syncdb` to install the south tables
 3. Run `python manage.py convert_to_south lrs` to convert the lrs app
 4. Run `python manage.py migrate` to perform the actual initial migration
-5. Pull the new code -> Fix any conflicts -> commit code
+5. Pull the new code (make sure to add the authoritative field back into the Activity model after pulling in the code. We'll remove it later -> Fix any conflicts -> commit code
 6. Run `pip install -r requirements.txt` to install any new python libraries
 7. Run `python manage.py schemamigration oauth_provider --initial` to initialize the oauth_provider app with south
 
@@ -65,5 +67,8 @@ In one of the newer, larger commits (236dfa9f8ed5da3c624b2d0dc4d93f4cfa10552f) w
 15. Remove the dummy field from models.py
 16. Run `python manage.py schemamigration oauth_provider --auto`
 17. Run `python manage.py migrate oauth_provider` to remove the field
-18. Add `SOUTH_TESTS_MIGRATE = False` in settings.py
-19. Turn LRS back on
+18. Remove the authoritative field in the Activity model in the lrs models.py file
+19. Run `python manage.py schemamigration lrs --auto`
+20. Run `python manage.py migrate lrs`
+21. Add `SOUTH_TESTS_MIGRATE = False` in settings.py
+22. Turn LRS back on
