@@ -1,9 +1,11 @@
 ### uWSGI
 To setup uWSGI:
 
-1. Create a directory to keep your uWSGI .ini files (uWSGI Emperor refers to them as vassals). In this example we'll create it at ```/etc/uwsgi/vassals``` 
+1. In your virtualenv: `pip install uwsgi==1.9.17.1`
 
-2. Here is an example uwsgi .ini file that you can copy and paste into a file (lets call it lrs_uwsgi.ini) in the ```/etc/uwsgi/vassals``` directory:
+2. Create a directory to keep your uWSGI .ini files (uWSGI Emperor refers to them as vassals). In this example we'll create it at ```/etc/uwsgi/vassals``` 
+
+3. Here is an example uwsgi .ini file that you can copy and paste into a file (lets call it lrs_uwsgi.ini) in the ```/etc/uwsgi/vassals``` directory:
 
 ```shell
 [uwsgi]
