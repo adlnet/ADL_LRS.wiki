@@ -2,20 +2,124 @@ There are a few tools being used to run the LRS that some may not be familiar wi
 
 ### Development
 
-The readme instructions cover pretty much everything to setup, but there are a few alternative commands to use while testing if you don't want to use Supervisor or if you want Django to serve the static files instead of setting up Nginx simply to test. Supervisor is a client/server system that allows its users to monitor and control a number of processes on UNIX-like operating systems and in this instance controls the web server.
+The readme instructions cover pretty much everything to setup, but there are a few alternative commands to use while testing if you want to use Supervisor, Gunicorn, or use them together. Supervisor is a client/server system that allows its users to monitor and control a number of processes on UNIX-like operating systems and in this instance controls the web server. Gunicorn 'Green Unicorn' is a Python WSGI HTTP Server for UNIX.
 
-#### Not using supervisor
 
-If you don't feel like using Supervisor to control the Django web server, try these alternative commands:
+###Supervisor
 
-`python manage.py runserver` - Starts a lightweight development web server on the local machine. By default, the server runs on port 8000 on the IP address 127.0.0.1. You can pass in an IP address and port number explicitly. This will serve your static files without setting up Nginx but must NOT be used for production purposes.
+1. In your virtualenv: `pip install supervisor==3.0a12`
 
-or
+2. Create a supervisord.conf file in the ADL_LRS/ directory and past this in it:
+```
+[unix_http_server]
+file=/tmp/supervisor.sock   ; (the path to the socket file)
+;chmod=0700                 ; socket file mode (default 0700)
+;chown=nobody:nogroup       ; socket file uid:gid owner
+;username=user              ; (default is no username (open server))
+;password=123               ; (default is no password (open server))
 
-`python manage.py run_gunicorn` - Gunicorn 'Green Unicorn' is a Python WSGI HTTP Server for UNIX. This command is essentially what Supervisor runs. It starts the server on the local machine and by default runs on port 8000 on the IP address 127.0.0.1. You can pass in an IP Address and port number explicitly. This will NOT serve your static files.
+;[inet_http_server]         ; inet (TCP) server disabled by default
+;port=127.0.0.1:9001        ; (ip_address:port specifier, *:port for all iface)
+;username=user              ; (default is no username (open server))
+;password=123               ; (default is no password (open server))
+
+[supervisord]
+logfile=/tmp/supervisord.log ; (main log file;default $CWD/supervisord.log)
+logfile_maxbytes=50MB        ; (max main logfile bytes b4 rotation;default 50MB)
+logfile_backups=10           ; (num of main logfile rotation backups;default 10)
+loglevel=info                ; (log level;default info; others: debug,warn,trace)
+pidfile=/tmp/supervisord.pid ; (supervisord pidfile;default supervisord.pid)
+nodaemon=false               ; (start in foreground if true;default false)
+minfds=1024                  ; (min. avail startup file descriptors;default 1024)
+minprocs=200                 ; (min. avail process descriptors;default 200)
+
+; the below section must remain in the config file for RPC
+; (supervisorctl/web interface) to work, additional interfaces may be
+; added by defining them in separate rpcinterface: sections
+[rpcinterface:supervisor]
+supervisor.rpcinterface_factory = supervisor.rpcinterface:make_main_rpcinterface
+
+[supervisorctl]
+serverurl=unix:///tmp/supervisor.sock ; use a unix:// URL  for a unix socket
+;serverurl=http://127.0.0.1:9001 ; use an http:// url to specify an inet socket
+;username=chris              ; should be same as http_username if set
+;password=123                ; should be same as http_password if set
+;prompt=mysupervisor         ; cmd line prompt (default "supervisor")
+;history_file=~/.sc_history  ; use readline history if available
+
+; The below sample program section shows all possible program subsection values,
+; create one or more 'real' program: sections to be able to control them under
+; supervisor.
+
+[program:web]
+command=python manage.py runserver            ; the program (relative uses PATH, can take args)
+stopsignal=KILL
+stopasgroup=true
+```
+Run `supervisorctl` to check the status. You should see a task named web running. If you open a browser and visit http://localhost:8000/xapi you will hit the LRS.
+
+
+###Gunicorn
+
+1. In your virtualenv: `pip install gunicorn==0.14.2`
+ 
+2. `python manage.py run_gunicorn` - It starts the server on the local machine and by default runs on port 8000 on the IP address 127.0.0.1. You can pass in an IP Address and port number explicitly. This will NOT serve your static files.
+
+
+###Supervisor with Gunicorn
+
+1. In your virtualenv `pip install supervisor==3.0a12 gunicorn==0.14.2`
+
+2. Create a supervisord.conf file in the ADL_LRS/ directory and past this in it:
+```
+[unix_http_server]
+file=/tmp/supervisor.sock   ; (the path to the socket file)
+;chmod=0700                 ; socket file mode (default 0700)
+;chown=nobody:nogroup       ; socket file uid:gid owner
+;username=user              ; (default is no username (open server))
+;password=123               ; (default is no password (open server))
+
+;[inet_http_server]         ; inet (TCP) server disabled by default
+;port=127.0.0.1:9001        ; (ip_address:port specifier, *:port for all iface)
+;username=user              ; (default is no username (open server))
+;password=123               ; (default is no password (open server))
+
+[supervisord]
+logfile=/tmp/supervisord.log ; (main log file;default $CWD/supervisord.log)
+logfile_maxbytes=50MB        ; (max main logfile bytes b4 rotation;default 50MB)
+logfile_backups=10           ; (num of main logfile rotation backups;default 10)
+loglevel=info                ; (log level;default info; others: debug,warn,trace)
+pidfile=/tmp/supervisord.pid ; (supervisord pidfile;default supervisord.pid)
+nodaemon=false               ; (start in foreground if true;default false)
+minfds=1024                  ; (min. avail startup file descriptors;default 1024)
+minprocs=200                 ; (min. avail process descriptors;default 200)
+
+; the below section must remain in the config file for RPC
+; (supervisorctl/web interface) to work, additional interfaces may be
+; added by defining them in separate rpcinterface: sections
+[rpcinterface:supervisor]
+supervisor.rpcinterface_factory = supervisor.rpcinterface:make_main_rpcinterface
+
+[supervisorctl]
+serverurl=unix:///tmp/supervisor.sock ; use a unix:// URL  for a unix socket
+;serverurl=http://127.0.0.1:9001 ; use an http:// url to specify an inet socket
+;username=chris              ; should be same as http_username if set
+;password=123                ; should be same as http_password if set
+;prompt=mysupervisor         ; cmd line prompt (default "supervisor")
+;history_file=~/.sc_history  ; use readline history if available
+
+; The below sample program section shows all possible program subsection values,
+; create one or more 'real' program: sections to be able to control them under
+; supervisor.
+
+[program:web]
+command=gunicorn_django --bind 0.0.0.0:8000 --workers=2  adl_lrs/            ; the program (relative uses PATH, can take args)
+```
+You can check the status of the LRS the same way as before with Supervisor. This time no static files will be served since it is running on Gunicorn.
+ 
 
 ### Gunicorn vs uWSGI
-As described above we use Gunicorn with Supervisor for testing purposes only. If you're looking to have more of a production environment, we recommend running uWSGI in Emperor mode and having Nginx listen for that.
+As described above you use Gunicorn with Supervisor for testing purposes only. If you're looking to have more of a production environment, we recommend running uWSGI in Emperor mode and having Nginx listen for that.
 
 ### Production
 
