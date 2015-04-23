@@ -52,9 +52,7 @@ serverurl=unix:///tmp/supervisor.sock ; use a unix:// URL  for a unix socket
 ; supervisor.
 
 [program:web]
-command=python manage.py runserver            ; the program (relative uses PATH, can take args)
-stopsignal=KILL
-stopasgroup=true
+command=python manage.py runserver --noreload           ; the program (relative uses PATH, can take args)
 ```
 Run `supervisorctl` to check the status. You should see a task named web running. If you open a browser and visit http://localhost:8000/xapi you will hit the LRS.
 
