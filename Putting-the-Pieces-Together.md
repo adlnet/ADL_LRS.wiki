@@ -60,8 +60,10 @@ Run `supervisorctl` to check the status. You should see a task named web running
 ###Gunicorn
 
 1. In your virtualenv: `pip install gunicorn==0.14.2`
+
+2. In settings.py under INSTALLED_APPS, add gunicorn to the list
  
-2. `python manage.py run_gunicorn` - It starts the server on the local machine and by default runs on port 8000 on the IP address 127.0.0.1. You can pass in an IP Address and port number explicitly. This will NOT serve your static files.
+3. `python manage.py run_gunicorn` - It starts the server on the local machine and by default runs on port 8000 on the IP address 127.0.0.1. You can pass in an IP Address and port number explicitly. This will NOT serve your static files.
 
 
 ###Supervisor with Gunicorn
