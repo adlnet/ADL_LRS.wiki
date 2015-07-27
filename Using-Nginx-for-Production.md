@@ -31,7 +31,7 @@ NOTE: These are just example parameters you can set in the file. Include whateve
 
 ### Upstart
 
-Create an Upstart script:
+Create an Upstart script with root permissions (`/etc/init/lrs.conf`):
 ```
 description     "lrs"
 
@@ -105,4 +105,3 @@ Restart Nginx `sudo service nginx restart`
 Now you should be able to go to `http://localhost:<port>/xapi` and be able to view your LRS with full CSS that is being served by Nginx.
 
 **NOTE:** This is a basic configuration. We highly recommend using https for security reasons. More on using SSL/https with Nginx can be found [here](http://nginx.org/en/docs/http/configuring_https_servers.html).
-More in-depth installation instructions for it will be coming soon.
