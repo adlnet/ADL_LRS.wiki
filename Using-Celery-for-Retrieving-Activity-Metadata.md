@@ -15,6 +15,8 @@ For details and more in-depth documentation, visit the [celery docs](http://cele
 1. `sudo rabbitmqctl set_permissions -p <vhost_name> <app_name> ".*" ".*" ".*"` (in our case the app_name will be lrs)
 
 ### Celery Setup
+For details and more in-depth documentation, visit the [celery docs](http://celery.readthedocs.org/en/latest/tutorials/daemonizing.html#supervisord).
+
 1. Configure lrs/celery.py
     
     ```
