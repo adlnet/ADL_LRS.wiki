@@ -32,7 +32,7 @@ For details and more in-depth documentation, visit the [celery docs](http://cele
     directory=/path/to/ADL_LRS
     user=<system_user> (this is the user the LRS is running under)
     ```
-1. Configure settings.py
+1. Configure adl_lrs/settings.py
 
     ```
     CELERY_ENABLED=True
