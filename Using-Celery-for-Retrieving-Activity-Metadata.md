@@ -24,7 +24,7 @@ For details and more in-depth documentation, visit the [celery docs](http://cele
              broker='amqp://<username>:<password>@localhost:5672/<vhost_name>',
              include=['lrs.tasks'])
     ```
-1. Configure celeryd.conf
+1. Configure ADL_LRS/celeryd.conf
 
     ```
     command=/path/to/env/bin/celery worker -A lrs --loglevel=INFO
