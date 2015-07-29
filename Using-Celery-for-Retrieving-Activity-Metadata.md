@@ -17,14 +17,14 @@ For details and more in-depth documentation, visit the [celery docs](http://cele
 ### Celery Setup
 For details and more in-depth documentation, visit the [celery docs](http://celery.readthedocs.org/en/latest/tutorials/daemonizing.html#supervisord).
 
-1. Configure lrs/celery.py
+1. Configure /path/to/ADL_LRS/lrs/celery.py
     
     ```
     app = Celery('lrs',
              broker='amqp://<username>:<password>@localhost:5672/<vhost_name>',
              include=['lrs.tasks'])
     ```
-1. Configure ADL_LRS/celeryd.conf
+1. Configure /path/to/ADL_LRS/celeryd.conf
 
     ```
     command=/path/to/env/bin/celery worker -A lrs --loglevel=INFO
@@ -32,7 +32,7 @@ For details and more in-depth documentation, visit the [celery docs](http://cele
     directory=/path/to/ADL_LRS
     user=<system_user> (this is the user the LRS is running under)
     ```
-1. Configure adl_lrs/settings.py
+1. Configure /path/to/ADL_LRS/adl_lrs/settings.py
 
     ```
     CELERY_ENABLED=True
