@@ -37,7 +37,7 @@ For details and more in-depth documentation, visit the [celery docs](http://cele
     ```
     CELERY_ENABLED=True
     ```
-1. Create upstart script in `/etc/init` (our file will be called supervisorlrs.conf and also make sure both of these directories already exist - /var/log/supervisord and /var/log/celery)
+1. Create upstart script in `/etc/init` (our file will be called supervisorlrs.conf and also make sure both of these directories already exist - /var/log/supervisord and /var/log/celery. The supervisord directory should have root permissions and the celery directory should have the permissions for the user running the LRS.)
 
     ```
     description    "supervisor for lrs-celery"
