@@ -1,6 +1,6 @@
 In one of the newer, larger commits (236dfa9f8ed5da3c624b2d0dc4d93f4cfa10552f) we changed a sizable chunk of the LRS codebase. This page is here to help those who want to update their code and want to keep all existing data in their database. Please use this, as well as the official South [pages](http://south.readthedocs.org/en/latest/tutorial/part1.html).
 
-_**NOTE:** Before you perform any of these steps first remove any activity objects in the DB that have an empty authorization (if you have HTTP auth turned on._
+_**NOTE:** Before you perform any of these steps first remove any activity objects in the DB that have an empty authorization (if you have HTTP auth turned on.)_
 
 1. Stop the LRS and install the south application
 2. Run `python manage.py syncdb` to install the south tables
