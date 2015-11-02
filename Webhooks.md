@@ -15,8 +15,8 @@ Authorization: "Basic yaddayadda="
 {
 	“name”: “foo hook request”,
 	“config”: {
-	“endpoint”: “http://client/endpoint”,
-	“content-type”: “application/json”
+	    “endpoint”: “http://client/endpoint”,
+	    “content-type”: “application/json”
         },
 	“filters”:{
             “actor”: [{agent object}, {agent object}],
