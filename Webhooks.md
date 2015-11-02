@@ -30,6 +30,7 @@ Authorization: "Basic yaddayadda="
 * name - the name of your webhook
 * endpoint - address of your client that will accept the statements
 * content-type - LRS will deliver the JSON payload directly in the body of the POST (only one supported so far)
+* filters - see below
 
 **LRS Response Back to Client**
 ```
@@ -73,13 +74,73 @@ Content-Type: "application/json" (default.. also client provided config.content-
 Returns all of your registered webhooks
 ```
 GET /xapi/me/statements/hooks
+Authorization: "Basic yaddayadda="
 
+(LRS Returns)
+201
 [{hook object}, {hook object}, ...]
 ```
 ### Single hook
 Returns the requested hook by id
 ```
 GET /xapi/me/statements/hook/:id
+Authorization: "Basic yaddayadda="
 
+(LRS Returns)
+201
 {hook object}
+```
+
+## Delete Hook
+```
+DELETE /xapi/me/statements/hook/:id
+Authorization: "Basic yaddayadda="
+
+(LRS Returns)
+204
+' '
+```
+
+## Filtering
+The webhook filtering works differently than the xAPI querying API in the spec. There are four main fields: **actor**, **verb**, **object**, and **related**. The first three are each arrays containing objects of that field. Each object in the array is searched for and 'OR'd together. For example:
+```
+“filters”:{
+    “actor”: [{agent object}],
+}
+**Translates to**
+GET statements WHERE actor == agent object
+
+"filters":{
+    "actor": [{agent object 1}, {agent object 2}],
+}
+**Translates to**
+GET statements WHERE actor == agent object 1 OR actor == agent object 2
+```
+
+When multiple fields are listed, each field is 'AND'd together. For example:
+```
+"filters":{
+    "actor": [{agent object 1}, {agent object 2}],
+    "verb": [{verb object 1}, {verb object 2}],
+}
+**Translates to**
+GET statements WHERE (actor == agent object 1 OR actor == agent object 2) AND (verb.id == verb object 1.id OR verb.id == verb object 2.id)
+```
+
+The related field is a bit different. The array for the related field can contain both actor/object objects as well as objects that have 'and' or 'or' as keys. When given an actor/object in the related array, it will perform a query exactly like the related_agent and related_activity parameters in the xAPI query API.  For example:
+```
+"filters":{
+    "verb": [{verb object 1}, {verb object 2}],
+    "related": [{agent object 1}, {"and": [{activity object 1}, {activity object 2}]}]
+}
+**Translates to**
+GET statements WHERE (verb.id == verb object 1.id OR verb.id == verb object 2.id) AND ((activity object 1 IN context activities OR activity object 1 IN substatement context activities OR object.id == activity object 1.id OR substatement object.id == activity object1.id) OR (activity object 2 IN context activities OR activity object 2 IN substatement context activities OR object.id == activity object 2.id OR substatement object.id == activity object2.id))
+
+
+"filters":{
+    "related":  [{"and": [{activity object 1}, {"or":[{activity object 2}, {activity object 3}]}]}]
+
+}
+**Translates to**
+GET statements WHERE (activity object 1 IN context activities OR activity object 1 IN substatement context activities OR object.id == activity object 1.id OR substatement object.id == activity object1.id) AND ((activity object 2 IN context activities OR activity object 2 IN substatement context activities OR object.id == activity object 2.id OR substatement object.id == activity object 2.id) OR ((activity object 3 IN context activities OR activity object 3 IN substatement context activities OR object.id == activity object 3.id OR substatement object.id == activity object 3.id)))
 ```
