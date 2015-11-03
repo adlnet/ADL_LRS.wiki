@@ -107,56 +107,74 @@ Authorization: "Basic yaddayadda="
 ```
 
 ## Filtering
-The webhook filtering works differently than the xAPI querying API in the spec. There are four main fields: **actor**, **verb**, **object**, and **related**. The first three are each arrays containing objects of that field. Each object in the array is searched for and 'OR'd together. For example:
+The webhook filtering works differently than the xAPI querying API in the spec. There are four main fields: **actor**, **verb**, **object**, and **related**. The first three are each arrays containing objects of that field and the related field is an array not only containing actor/verb/object objects but also special and/or objects. Here is a breakdown of the syntax rules:
+
+1. The objects in the arrays are OR'd together
+
+1. Property queries (actor, verb, object, related) are AND'd together once everything in each array is OR'd
+
+1. Actor, verb, and object properties limit the query to only the specified field
+
+1. Related field behavior is like the behavior described in the xAPI spec for related_actor and related_activity
+
+1. Objects in the related property can be AND'd together, instead of OR'd, using an object with a reserved 'and' property and the value being an array of objects to AND together
+
+1. Related fields can also contain special 'or' objects (like the reserved 'and' objects). These are usually nested inside of 'and' objects
+
+### Filter Examples
+
 ```
 “filters”:{
-    “actor”: [{agent object}],
+    “actor”: [{agent object (bob)}],
 }
-**Translates to**
-GET statements WHERE actor == agent object
 
-Give me all the statements whose actor is agent.
+**Faux SQL**
+SELECT statements WHERE actor == agent object
 
-
-"filters":{
-    "actor": [{agent object 1}, {agent object 2}],
-}
-**Translates to**
-GET statements WHERE actor == agent object 1 OR actor == agent object 2
-
-Give me all of the statements whose actor is agent 1 or agent 2.
+**Sentence Equivalent**
+Give me all the statements whose actor is bob.
 ```
-
-When multiple fields are listed, each field is 'AND'd together. For example:
 ```
 "filters":{
-    "actor": [{agent object 1}, {agent object 2}],
-    "verb": [{verb object 1}, {verb object 2}],
+    "actor": [{agent object 1 (bob)}, {agent object 2 (pete)}],
 }
-**Translates to**
-GET statements WHERE (actor == agent object 1 OR actor == agent object 2) AND (verb.id == verb object 1.id OR verb.id == verb object 2.id)
+**Faux SQL**
+SELECT statements WHERE actor == agent object 1 OR actor == agent object 2
 
-Give me all the statements whose actor is agent 1 or agent 2 and whose verb is either verb 1 or verb 2.
+**Sentence Equivalent**
+Give me all of the statements whose actor is either bob or pete.
 ```
-
-The related field is a bit different. The array for the related field can contain both actor/object objects as well as objects that have 'and' or 'or' as keys. When given an actor/object in the related array, it will perform a query exactly like the related_agent and related_activity parameters in the xAPI query API.  For example:
 ```
 "filters":{
-    "verb": [{verb object 1}, {verb object 2}],
-    "related": [{agent object 1}, {"and": [{activity object 1}, {activity object 2}]}]
+    "actor": [{agent object 1 (bob)}, {agent object 2 (pete)}],
+    "verb": [{verb object 1 (skipped)}, {verb object 2 (ran)}],
 }
-**Translates to**
-GET statements WHERE (verb.id == verb object 1.id OR verb.id == verb object 2.id) AND ((activity object 1 IN context activities OR activity object 1 IN substatement context activities OR object.id == activity object 1.id OR substatement object.id == activity object1.id) OR (activity object 2 IN context activities OR activity object 2 IN substatement context activities OR object.id == activity object 2.id OR substatement object.id == activity object2.id))
+**Faux SQL**
+SELECT statements WHERE (actor == agent object 1 OR actor == agent object 2) AND (verb == verb object 1 OR verb == verb object 2)
 
-Give me all of the statements whose verbs are verb 1 or verb 2 and whose instructor is agent 1 or where they follow the activity 1 or activity 2 profiles.
-
-
+**Sentence equivalent**
+Give me all the statements whose actor either is bob or pete and whose verb is either skipped or ran.
+```
+```
 "filters":{
-    "related":  [{"and": [{activity object 1}, {"or":[{activity object 2}, {activity object 3}]}]}]
+    "verb": [{verb object 1 (passed)}, {verb object 2 (missed)}],
+    "object": [{object 1 (question 1)}]
+    "related": [{agent object 1 (bob)}, {"and": [{activity object 2 (course 1)}, {activity object 3 (test 2)}]}]
+}
+**Faux SQL**
+SELECT statements WHERE (verb == verb object 1 OR verb == verb object 2) AND (object == object 1) AND ((activity object 2 IN context activities OR activity object 2 IN substatement context activities OR object == activity object 2 OR substatement object == activity object 2) OR (activity object 3 IN context activities OR activity object 3 IN substatement context activities OR object == activity object 3 OR substatement object == activity object 3))
+
+**Sentence equivalent**
+Give me all of the statements where students passed or missed question 1 and whose instructor is bob or where the course was course 1 and the test was test 2.
+```
+```
+"filters":{
+    "related":  [{"and": [{activity object 1 (test 1)}, {"or":[{activity object 2 (course 1)}, {activity object 3 (course 2)}]}]}]
 
 }
-**Translates to**
-GET statements WHERE (activity object 1 IN context activities OR activity object 1 IN substatement context activities OR object.id == activity object 1.id OR substatement object.id == activity object1.id) AND ((activity object 2 IN context activities OR activity object 2 IN substatement context activities OR object.id == activity object 2.id OR substatement object.id == activity object 2.id) OR ((activity object 3 IN context activities OR activity object 3 IN substatement context activities OR object.id == activity object 3.id OR substatement object.id == activity object 3.id)))
+**Faux SQL**
+SELECT statements WHERE (activity object 1 IN context activities OR activity object 1 IN substatement context activities OR object == activity object 1 OR substatement object == activity object1) AND ((activity object 2 IN context activities OR activity object 2 IN substatement context activities OR object == activity object 2 OR substatement object == activity object 2) OR ((activity object 3 IN context activities OR activity object 3 IN substatement context activities OR object == activity object 3 OR substatement object == activity object 3)))
 
-Give me all the statements in the context of activity object 1 that follows the activity object 2 or activity object 3 profile.
+**Sentence Equivalent**
+Give me all the statements about test 1 in courses course 1 and course 2.
 ```
