@@ -47,7 +47,7 @@ Location: https://adlnet.gov/xapi/me/statements/hooks/{hook id}
 	“config”: {
 	    “endpoint”: “http://client/endpoint”,
 	    “content-type”: “json”,
-	    “secret”: “secret”, (if given previously)
+	    “secret”: “secret-key”, (if given previously)
         },
 	“filters”:{
             “actor”: [{agent object}, {agent object}],
@@ -59,18 +59,18 @@ Location: https://adlnet.gov/xapi/me/statements/hooks/{hook id}
 	“updated_at”: iso date/time
 }
 ```
-The response from the LRS contains the same hook data the user sent, plus the created_at, updated_at, url, and id fields.
+The response from the LRS contains the same hook data the user sent, plus the **created_at**, **updated_at**, **url**, and **id** fields.
 
 ## Returning Data
 **LRS Request to Registered Clients**
 
 ```
-POST client/endpoint (client provided config.endpoint)
-X-LRS-Signature: "hash"
-Content-Type: "application/json" (default.. also client provided config.content_type)
+POST client/endpoint (client provided config['endpoint'])
+X-LRS-Signature: "hash" (if hook had a secret-key)
+Content-Type: "application/json" (client provided config['content_type'])
 
 {
-    “id”: UUID, (hook id)
+    “id”: :id,
     "statements": [{statement}, {statement}, ...]
 }
 ```
