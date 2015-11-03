@@ -1,6 +1,7 @@
 # ADL LRS Webhooks
 
 Traditionally every xAPI client has to ask the LRS for a specific set of statements to report on. With our webhooks, loosely based from GitHub webhooks, users can create statement filters that filter all incoming statements from that user and pushes them to the user-given client endpoint.
+_NOTE: The webhooks are in a separate branch from master. For more information on our webhooks please visit [here](http://google.com)._
 
 ## API
 
@@ -16,7 +17,8 @@ Authorization: "Basic yaddayadda="
 	“name”: “foo hook request”,
 	“config”: {
 	    “endpoint”: “http://client/endpoint”,
-	    “content-type”: “application/json”
+	    “content-type”: “json”, (either json or form, if none given defaults to json)
+	    “secret”: “secret”, (this is optional)
         },
 	“filters”:{
             “actor”: [{agent object}, {agent object}],
@@ -29,7 +31,8 @@ Authorization: "Basic yaddayadda="
 
 * name - the name of your webhook
 * endpoint - address of your client that will accept the statements
-* content-type - LRS will deliver the JSON payload directly in the body of the POST (only one supported so far)
+* content-type - LRS will deliver the JSON payload directly in the body of the POST if value is 'json', else if it is 'form' the body will have 'payload' as a single form parameter and the JSON as its value
+* secret - an optional value. if given a secret key, when returning statements the LRS will set a X-LRS-Signature header value with the HMAC hex digest of the body, using this secret config option as the key
 * filters - see below
 
 **LRS Response Back to Client**
@@ -43,7 +46,8 @@ Location: https://adlnet.gov/xapi/me/statements/hooks/{hook id}
 	“name”: “foo hook request”,
 	“config”: {
 	    “endpoint”: “http://client/endpoint”,
-	    “content-type”: “application/json”
+	    “content-type”: “json”,
+	    “secret”: “secret”, (if given previously)
         },
 	“filters”:{
             “actor”: [{agent object}, {agent object}],
@@ -62,7 +66,8 @@ The response from the LRS contains the same hook data the user sent, plus the cr
 
 ```
 POST client/endpoint (client provided config.endpoint)
-Content-Type: "application/json" (default.. also client provided config.content-type)
+X-LRS-Signature: "hash"
+Content-Type: "application/json" (default.. also client provided config.content_type)
 
 {
     “id”: UUID, (hook id)
