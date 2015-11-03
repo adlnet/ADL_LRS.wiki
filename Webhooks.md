@@ -29,11 +29,11 @@ Authorization: "Basic yaddayadda="
 }
 ```
 
-* name - The name of your webhook
-* endpoint - Address of your client that will accept statements pushed from the LRS
-* content-type - The LRS will deliver the json payload directly in the body of the POST if value is 'json', else if it is 'form' the body will have 'payload' as a single form parameter and the json as its value
-* secret - An optional string value. If given a secret key, when returning statements the LRS will set a X-LRS-Signature header value with the HMAC hex digest of the body, using this secret config option as the key
-* filters - See below
+* **name** - The name of your webhook
+* **endpoint** - Address of your client that will accept statements pushed from the LRS
+* **content-type** - The LRS will deliver the json payload directly in the body of the POST if value is 'json', else if it is 'form' the body will have 'payload' as a single form parameter and the json as its value. Defaults to 'json' if none give
+* **secret** - An optional string value. If given a secret key, when returning statements the LRS will set a X-LRS-Signature header value with the HMAC hex digest of the body, using this secret config option as the key
+* **filters** - See below
 
 **LRS Response Back to Client**
 ```
@@ -42,7 +42,7 @@ Location: https://adlnet.gov/xapi/me/statements/hooks/{hook id}
 
 {
 	“id”: :id,
-	“url”: “https://lrs.adlnet.gov/xapi/me/statements/hooks/:id” (same as Location),
+	“url”: “https://lrs.adlnet.gov/xapi/me/statements/hooks/:id”,
 	“name”: “foo hook request”,
 	“config”: {
 	    “endpoint”: “http://client/endpoint”,
@@ -53,7 +53,7 @@ Location: https://adlnet.gov/xapi/me/statements/hooks/{hook id}
             “actor”: [{agent object}, {agent object}],
             “verb”: [{verb object}, {verb object}],
             “object”: [{statement_object object}, {statement_object object}],
-            “related: [{activity object}, {agent object}, {and:[{agent object}, {activity object}]}]	
+            “related: [{activity object}, {agent object}]	
         },
 	“created_at”: iso date/time,
 	“updated_at”: iso date/time
