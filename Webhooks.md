@@ -17,23 +17,23 @@ Authorization: "Basic yaddayadda="
 	“name”: “foo hook request”,
 	“config”: {
 	    “endpoint”: “http://client/endpoint”,
-	    “content-type”: “json”, (either json or form, if none given defaults to json)
-	    “secret”: “secret”, (this is optional)
+	    “content-type”: “json”, (either "json" or "form")
+	    “secret”: “secret-key”, (this is optional)
         },
 	“filters”:{
             “actor”: [{agent object}, {agent object}],
             “verb”: [{verb object}, {verb object}],
             “object”: [{statement_object object}, {statement_object object}],
-           “related: [{activity object}, {agent object}, {and:[{agent object}, {activity object}]}]	
+            “related: [{activity object}, {agent object}]	
         }
 }
 ```
 
-* name - the name of your webhook
-* endpoint - address of your client that will accept the statements
-* content-type - LRS will deliver the JSON payload directly in the body of the POST if value is 'json', else if it is 'form' the body will have 'payload' as a single form parameter and the JSON as its value
-* secret - an optional value. if given a secret key, when returning statements the LRS will set a X-LRS-Signature header value with the HMAC hex digest of the body, using this secret config option as the key
-* filters - see below
+* name - The name of your webhook
+* endpoint - Address of your client that will accept statements pushed from the LRS
+* content-type - The LRS will deliver the json payload directly in the body of the POST if value is 'json', else if it is 'form' the body will have 'payload' as a single form parameter and the json as its value
+* secret - An optional string value. If given a secret key, when returning statements the LRS will set a X-LRS-Signature header value with the HMAC hex digest of the body, using this secret config option as the key
+* filters - See below
 
 **LRS Response Back to Client**
 ```
