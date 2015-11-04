@@ -107,7 +107,7 @@ Authorization: "Basic yaddayadda="
 ```
 
 ## Filtering
-The webhook filtering works differently than the xAPI querying API in the spec. There are four main fields: **actor**, **verb**, **object**, and **related**. The first three are each arrays containing objects of that field and the related field is an array not only containing actor/verb/object objects but also special and/or objects. Here is a breakdown of the syntax rules:
+The webhook filtering works differently than the xAPI querying API in the spec. There are four main fields: **actor**, **verb**, **object**, and **related**. The first three are each arrays containing objects of that field and the related field is an array not only containing actor/object objects but also special and/or objects. Here is a breakdown of the syntax rules:
 
 1. The objects in the arrays are OR'd together
 
