@@ -9,7 +9,7 @@ _NOTE: The webhooks are in a separate branch from master. For more information o
 
 **Client Request to LRS**
 ```
-POST /xapi/me/statements/hooks
+POST /me/statements/hooks
 Content-Type: "application/json"
 Authorization: "Basic yaddayadda="
 
@@ -38,11 +38,11 @@ Authorization: "Basic yaddayadda="
 **LRS Response Back to Client**
 ```
 Status: 201 Created
-Location: https://adlnet.gov/xapi/me/statements/hooks/{hook id}
+Location: https://adlnet.gov/me/statements/hooks/{hook id}
 
 {
 	“id”: :id,
-	“url”: “https://lrs.adlnet.gov/xapi/me/statements/hooks/:id”,
+	“url”: “https://lrs.adlnet.gov/me/statements/hooks/:id”,
 	“name”: “foo hook request”,
 	“config”: {
 	    “endpoint”: “http://client/endpoint”,
@@ -78,7 +78,7 @@ Content-Type: "application/json" (client provided config['content_type'])
 ## Retrieve Hook(s)
 Returns all of your registered webhooks
 ```
-GET /xapi/me/statements/hooks
+GET /me/statements/hooks
 Authorization: "Basic yaddayadda="
 
 (LRS Returns)
@@ -88,7 +88,7 @@ Authorization: "Basic yaddayadda="
 ### Single hook
 Returns the requested hook by id
 ```
-GET /xapi/me/statements/hook/:id
+GET /me/statements/hook/:id
 Authorization: "Basic yaddayadda="
 
 (LRS Returns)
@@ -98,7 +98,7 @@ Authorization: "Basic yaddayadda="
 
 ## Delete Hook
 ```
-DELETE /xapi/me/statements/hook/:id
+DELETE /me/statements/hook/:id
 Authorization: "Basic yaddayadda="
 
 (LRS Returns)
