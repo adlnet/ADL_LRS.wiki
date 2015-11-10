@@ -88,7 +88,7 @@ Authorization: "Basic yaddayadda="
 ### Single hook
 Returns the requested hook by id
 ```
-GET /hook/:id
+GET /hooks/:id
 Authorization: "Basic yaddayadda="
 
 (LRS Returns)
@@ -98,7 +98,7 @@ Authorization: "Basic yaddayadda="
 
 ## Delete Hook
 ```
-DELETE /hook/:id
+DELETE /hooks/:id
 Authorization: "Basic yaddayadda="
 
 (LRS Returns)
