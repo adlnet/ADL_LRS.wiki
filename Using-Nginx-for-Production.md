@@ -1,11 +1,11 @@
 ### uWSGI
 To setup uWSGI:
 
-1. In your virtualenv: `pip install uwsgi==1.9.17.1`
+1. In your virtualenv: `(env)admin:~$ pip install uwsgi==1.9.17.1`
 
-2. Create a directory to keep your uWSGI .ini files (uWSGI Emperor refers to them as vassals). In this example we'll create it at ```/etc/uwsgi/vassals``` 
+2. Create a directory to keep your uWSGI .ini files (uWSGI Emperor refers to them as vassals). In this example we'll create it at ```/etc/uwsgi/vassals``` You will need to use sudo for admin privileges.
 
-3. Here is an example uwsgi .ini file that you can copy and paste into a file (lets call it lrs_uwsgi.ini) in the ```/etc/uwsgi/vassals``` directory:
+3. Here is an example uwsgi .ini file that you can copy and paste into a file (lets call it lrs_uwsgi.ini) in the ```/etc/uwsgi/vassals``` directory. You will need to use sudo for admin privileges:
 
 ```shell
 [uwsgi]
@@ -17,7 +17,7 @@ chdir = /path/to/ADL_LRS
 module = adl_lrs.wsgi:application
 env = DJANGO_SETTINGS_MODULE = adl_lrs.settings
 # virtualenv path
-home = /path/to/virtualenv
+home = /path/to/env
 enable-threads = true
 workers = 5
 processes = 5
@@ -25,13 +25,13 @@ harakiri = 10
 vacuum = true
 master = true
 http-socket = :8000
-daemonize = /path/to/lrs_uwsgi.log
+daemonize = /path/to/logs/lrs_uwsgi.log
 ```
 NOTE: These are just example parameters you can set in the file. Include whatever parameters you need to for your system. A list of uWSGI config parameters can be found here [here](http://uwsgi-docs.readthedocs.org/en/latest/Options.html). Also, if you want to run multiple uWSGI instances, create a file for each one but make sure you change the http-socket parameter in each one and make sure they are all in the same directory. Your Nginx upstream section will have to also be adjusted to listen for each instance.
 
 ### Upstart
 
-Create an Upstart script with root permissions (`/etc/init/lrs.conf`):
+Create an Upstart script with root permissions (`/etc/init/lrs.conf`). You will need to use sudo again:
 ```
 description     "lrs"
 
@@ -40,7 +40,7 @@ stop on runlevel [!2345]
 
 respawn
 
-exec /path/to/virtualenv/bin/uwsgi --emperor /etc/uwsgi/vassals
+exec /path/to/env/bin/uwsgi --emperor /etc/uwsgi/vassals
 ```
 
 If your server ever goes down, uWSGI will automatically start now and can be stopped and started:
@@ -50,11 +50,11 @@ sudo stop lrs
 ```
 
 ### Nginx
-Once uWSGI is running, you'll want to install Nginx (make sure the user you're using is in the sudoers file for these steps):
+Once uWSGI is running, you'll want to install Nginx. You'll need to use sudo for admin privileges.
 
 `sudo apt-get install nginx` 
 
-Open the Nginx configuration file located at `/etc/nginx/nginx.conf`
+Open the Nginx configuration file located at `/etc/nginx/nginx.conf`. Remember to use sudo.
 
 Make sure these two lines are in the http section:
 ```
@@ -62,7 +62,7 @@ include /etc/nginx/conf.d/*.conf;
 include /etc/nginx/sites-enabled/*;
 ```
 
-Save the file and open the default configuration file (or create it) at `/etc/nginx/conf.d/default.conf`
+Save the file and open the default configuration file (or create it) at `/etc/nginx/conf.d/default.conf`. Again, use sudo
 
 Here is what a basic configuration will look like:
 ```shell
@@ -127,6 +127,6 @@ server {
 
 Restart Nginx `sudo service nginx restart`
 
-Now you should be able to go to `http://localhost:<port>/xapi` and be able to view your LRS with full CSS that is being served by Nginx.
+Now you should be able to go to `http://localhost/` and be able to view your LRS with full CSS that is being served by Nginx.
 
 **NOTE:** This is a basic configuration. We highly recommend using https for security reasons. More on using SSL/https with Nginx can be found [here](http://nginx.org/en/docs/http/configuring_https_servers.html).
