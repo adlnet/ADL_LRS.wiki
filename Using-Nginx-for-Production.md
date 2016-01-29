@@ -62,9 +62,9 @@ include /etc/nginx/conf.d/*.conf;
 include /etc/nginx/sites-enabled/*;
 ```
 
-Save the file and open the default configuration file (or create it) at `/etc/nginx/conf.d/default.conf`. Again, use sudo
+Save the file and open the default configuration file (or create it) at `/etc/nginx/conf.d/default.conf`. Again, use sudo.
 
-Here is what a basic configuration will look like:
+Copy and paste this config file for a basic LRS config:
 ```shell
 # The default server
 #
@@ -125,7 +125,7 @@ server {
 }
 ```
 
-Restart Nginx `sudo service nginx restart`
+Restart Nginx `admin:~$ sudo service nginx restart`
 
 Now you should be able to go to `http://localhost/` and be able to view your LRS with full CSS that is being served by Nginx.
 
