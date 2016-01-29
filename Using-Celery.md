@@ -50,4 +50,4 @@ For details and more in-depth documentation, visit the [celery docs](http://cele
     chdir /path/to/ADL_LRS
     exec /path/to/env/bin/supervisord --nodaemon
     ```
-    You can stop start/stop the celery tasks by typing `sudo {start|stop} supervisorlrs`
+    You can stop start/stop the celery tasks by typing `sudo {start|stop} celerylrs`
