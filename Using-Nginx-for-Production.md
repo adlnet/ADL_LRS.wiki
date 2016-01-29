@@ -62,40 +62,65 @@ include /etc/nginx/conf.d/*.conf;
 include /etc/nginx/sites-enabled/*;
 ```
 
-Save the file and open the default configuration file located at `/etc/nginx/conf.d/default.conf`  or `/etc/nginx/sites-enabled/default`
+Save the file and open the default configuration file (or create it) at `/etc/nginx/conf.d/default.conf`
 
 Here is what a basic configuration will look like:
 ```shell
-#
 # The default server
 #
 upstream lrs_server {
-    server 127.0.0.1:8000 fail_timeout=0;
+    server localhost:8000 fail_timeout=0;
+    ip_hash;
 }
 server {
-    listen 80; #or whatever port you want to use
-    server_name _;
-
-    #full path to the project dir - the dir that contains the urls.py file
+    listen 80;
+    add_header Strict-Transport-Security max-age=31536000;
+    charset utf-8;
+    server_name localhost;
+    # full path to the project dir - the dir that contains the urls.py file
     root /path/to/ADL_LRS/adl_lrs;
+    access_log /path/to/wherever/you/want/these/nginx_access.log;
+    error_log /path/to/wherever/you/want/these/nginx_error.log;
 
-    access_log /path/to/lrslogs/nginx_access.log;
-    error_log /path/to/lrslogs/nginx_error.log;
+    ## compression
+    gzip on;
+    gzip_buffers 16 8k;
+    gzip_comp_level 4;
+    gzip_http_version 1.0;
+    gzip_min_length 1280;
+    gzip_types text/plain text/css application/x-javascript application/json text/javascript image/jpeg image/bmp;
+    gzip_vary on;
+
     location / {
-        try_files $uri @proxy_to_lrs;
-        client_max_body_size 2M; #whatever limit you want to put on incoming request body sizes
-    }
-
-    location @proxy_to_lrs {
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        client_max_body_size 1M;
+        proxy_pass_header Server;
         proxy_set_header Host $http_host;
         proxy_redirect off;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Scheme $scheme;
+        proxy_connect_timeout 10;
+        proxy_read_timeout 10;
         proxy_pass http://lrs_server;
+        #proxy_buffering off;
+        #proxy_pass http://lrs_server;
     }
 
     location /static/ {
         autoindex on;
-        root /path/to/ADL_LRS/lrs;
+        expires 1w;
+        root /path/to/ADL_LRS/adl_lrs;
+    }
+
+    location /static/endless_pagination {
+        autoindex on;
+        expires 1w;
+        alias /path/to/env/lib/python2.7/site-packages/endless_pagination/static/endless_pagination;
+    }
+
+    location /static/admin {
+        autoindex on;
+        expires 1w;
+        alias /path/to/env/lib/python2.7/site-packages/django/contrib/admin/static/admin;
     }
 }
 ```
