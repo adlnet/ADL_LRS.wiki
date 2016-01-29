@@ -14,10 +14,10 @@ The LRS will be using Celery as an asynchronous task queue and RabbitMQ as its m
 ### RabbitMQ Setup
 For details and more in-depth documentation, visit the [celery docs](http://celery.readthedocs.org/en/latest/getting-started/brokers/rabbitmq.html).
 
-1. `sudo apt-get install rabbitmq-server`
-1. `sudo rabbitmqctl add_user <username_for_rabbitmq> <password_for_rabbitmq>`
-1. `sudo rabbitmqctl add_vhost <vhost_name>`
-1. `sudo rabbitmqctl set_permissions -p <vhost_name> <username_for_rabbitmq> ".*" ".*" ".*"`
+1. `admin:~$ sudo apt-get install rabbitmq-server`
+1. `admin:~$ sudo rabbitmqctl add_user <username_for_rabbitmq> <password_for_rabbitmq>`
+1. `admin:~$ sudo rabbitmqctl add_vhost <vhost_name>`
+1. `admin:~$ sudo rabbitmqctl set_permissions -p <vhost_name> <username_for_rabbitmq> ".*" ".*" ".*"`
 
 ### Celery Setup
 For details and more in-depth documentation, visit the [celery docs](http://celery.readthedocs.org/en/latest/tutorials/daemonizing.html#supervisord).
@@ -37,7 +37,7 @@ For details and more in-depth documentation, visit the [celery docs](http://cele
     directory=/path/to/ADL_LRS
     ```
 
-1. Create upstart script in `/etc/init` (our file will be called celerylrs.conf)
+1. Create upstart script in `/etc/init` (our file will be called celerylrs.conf). You will need to use sudo for admin privileges.
 
     ```
     description    "supervisor for lrs-celery"
