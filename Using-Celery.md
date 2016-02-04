@@ -36,6 +36,11 @@ For details and more in-depth documentation, visit the [celery docs](http://cele
 
     directory=/path/to/ADL_LRS
     ```
+1. Configure /path/to/ADL_LRS/supervisord.conf
+
+    ```
+    logfile=/path/to/logs/supervisord/supervisord.log
+    childlogdir=/path/to/logs/supervisord/
 
 1. Create upstart script in `/etc/init` (our file will be called celerylrs.conf). You will need to use sudo for admin privileges.
 
