@@ -1,7 +1,7 @@
 ### uWSGI
 To setup uWSGI:
 
-1. In your virtualenv: `(env)admin:~$ pip install uwsgi==1.9.17.1`
+1. In your virtualenv: `(env)admin:~$ pip install uwsgi`
 
 2. Create a directory to keep your uWSGI .ini files (uWSGI Emperor refers to them as vassals). In this example we'll create it at ```/etc/uwsgi/vassals``` You will need to use sudo for admin privileges.
 
