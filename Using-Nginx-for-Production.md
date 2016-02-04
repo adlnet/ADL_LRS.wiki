@@ -79,8 +79,8 @@ server {
     server_name localhost;
     # full path to the project dir - the dir that contains the urls.py file
     root /path/to/ADL_LRS/adl_lrs;
-    access_log /path/to/wherever/you/want/these/nginx_access.log;
-    error_log /path/to/wherever/you/want/these/nginx_error.log;
+    access_log /path/to/logs/nginx/nginx_access.log;
+    error_log /path/to/logs/nginx/nginx_error.log;
 
     ## compression
     gzip on;
