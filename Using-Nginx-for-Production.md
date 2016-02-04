@@ -25,7 +25,7 @@ harakiri = 10
 vacuum = true
 master = true
 http-socket = :8000
-daemonize = /path/to/logs/lrs_uwsgi.log
+daemonize = /path/to/logs/uwsgi/lrs_uwsgi.log
 ```
 NOTE: These are just example parameters you can set in the file. Include whatever parameters you need to for your system. A list of uWSGI config parameters can be found here [here](http://uwsgi-docs.readthedocs.org/en/latest/Options.html). Also, if you want to run multiple uWSGI instances, create a file for each one but make sure you change the http-socket parameter in each one and make sure they are all in the same directory. Your Nginx upstream section will have to also be adjusted to listen for each instance.
 
