@@ -35,6 +35,11 @@ For details and more in-depth documentation, visit the [celery docs](http://cele
     command=/path/to/env/bin/celery worker -A lrs --loglevel=INFO
 
     directory=/path/to/ADL_LRS
+    
+    stdout_logfile=/path/to/logs/celery/celery-worker.log
+    stderr_logfile=/path/to/logs/celery/celery-worker-errors.log
+
+
     ```
 1. Configure /path/to/ADL_LRS/supervisord.conf
 
