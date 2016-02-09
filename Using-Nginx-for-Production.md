@@ -54,17 +54,9 @@ Once uWSGI is running, you'll want to install Nginx. You'll need to use sudo for
 
 `sudo apt-get install nginx` 
 
-Open the Nginx configuration file located at `/etc/nginx/nginx.conf`. Remember to use sudo.
+Create the default nginx configuration file at `/etc/nginx/conf.d/default.conf`. Again, use sudo.
 
-Make sure these two lines are in the http section:
-```
-include /etc/nginx/conf.d/*.conf;
-include /etc/nginx/sites-enabled/*;
-```
-
-Save the file and open the default configuration file (or create it) at `/etc/nginx/conf.d/default.conf`. Again, use sudo.
-
-Copy and paste this config file for a basic LRS config:
+Copy and paste this config file for a basic LRS config (default.config):
 ```shell
 # The default server
 #
