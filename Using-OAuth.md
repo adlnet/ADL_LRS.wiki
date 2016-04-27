@@ -18,7 +18,7 @@ After you do, to create an OAuth1 client visit the OAuth client registration pag
 
 7. You are then free to make authorized requests by including at minimum the following headers: oauth_consumer_key, oauth_token, oauth_signature_method, and oauth_signature.
 
-##OAuth2 (Authorization Code Grant flow)
+##OAuth2 (Authorization Code Grant flow-Removed from LRS v1.0.3)
 
 1. The client makes a GET request to the OAuth2 request endpoint (/XAPI/oauth2/authorize) with at least the following parameters: response_type, client_id, and scope.
 
