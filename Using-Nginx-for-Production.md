@@ -49,6 +49,27 @@ sudo start lrs
 sudo stop lrs
 ```
 
+**NOTE: If you're using Ubuntu 15+ it uses systemd instead of upstart by default. Follow these instructions for a systemd script**
+
+Create a systemd script with root permissions (`/lib/systemd/system/lrs.service`). You will need to use sudo again:
+```
+[Unit]
+Description=LRS
+
+[Service]
+ExecStart=/path/to/env/bin/uwsgi --emperor /etc/uwsgi/vassals
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+If your server ever goes down, uWSGI will automatically start now and can be stopped and started:
+```
+sudo systemctl start lrs
+sudo systemctl stop lrs
+```
+
 ### Nginx
 Once uWSGI is running, you'll want to install Nginx. You'll need to use sudo for admin privileges.
 
@@ -108,6 +129,14 @@ server {
         expires 1w;
         alias /path/to/env/lib/python2.7/site-packages/endless_pagination/static/endless_pagination;
     }
+
+    # IF USING THE UPDATED LRS CODE (POST 1.0.2) YOU WILL NEED THIS LOCATION INSTEAD OF ENDLESS_PAGINATION
+    # location /static/el-pagination {
+        # autoindex on;
+        # expires 1w;
+        # alias /home/techteam/gitrepos/adllrs/env/lib/python2.7/site-packages/el_pagination/static/el-pagination;
+    # }
+
 
     location /static/admin {
         autoindex on;
