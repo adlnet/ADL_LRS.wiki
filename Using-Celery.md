@@ -48,7 +48,7 @@ For details and more in-depth documentation, visit the [celery docs](http://cele
     childlogdir=/path/to/logs/supervisord/
     ```
 
-1. Create upstart script in `/etc/init` (our file will be called celerylrs.conf). You will need to use sudo for admin privileges.
+1. Create upstart script in `/etc/init/` (our file will be called celerylrs.conf). You will need to use sudo for admin privileges.
 
     ```
     description    "supervisor for lrs-celery"
@@ -61,4 +61,23 @@ For details and more in-depth documentation, visit the [celery docs](http://cele
     chdir /path/to/ADL_LRS
     exec /path/to/env/bin/supervisord --nodaemon
     ```
-    You can stop start/stop the celery tasks by typing `sudo {start|stop} celerylrs`
+    You can stop start/stop the celery tasks by typing `sudo {start|stop|restart} celerylrs`
+
+    **NOTE: If you're using Ubuntu 15+ it uses systemd instead of upstart by default. Follow these instructions for a systemd script**
+
+    Create systemd script in `/lib/systemd/system/` (our file will be called celerylrs.service). You will need to use sudo for admin privileges.
+    ```
+    [Unit]
+    Description=Supervisor to run celery for the LRS
+
+    [Service]
+    User=<Name of system user LRS is running under>
+    WorkingDirectory=/path/to/ADL_LRS
+    ExecStart=/path/to/env/bin/supervisord --nodaemon
+    Restart=on-failure
+
+    [Install]
+    WantedBy=multi-user.target
+    ```
+    You can stop start/stop the celery tasks by typing `sudo systemctl {start|stop|restart} celerylrs`
+    
