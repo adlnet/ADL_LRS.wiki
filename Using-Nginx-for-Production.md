@@ -134,7 +134,7 @@ server {
     # location /static/el-pagination {
         # autoindex on;
         # expires 1w;
-        # alias /home/techteam/gitrepos/adllrs/env/lib/python2.7/site-packages/el_pagination/static/el-pagination;
+        # alias /path/to/env/lib/python2.7/site-packages/el_pagination/static/el-pagination;
     # }
 
 
