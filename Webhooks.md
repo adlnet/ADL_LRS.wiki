@@ -1,7 +1,8 @@
 # ADL LRS Webhooks
 
 Traditionally every xAPI client has to ask the LRS for a specific set of statements to report on. With our webhooks, loosely based from GitHub webhooks, users can create statement filters that filter all incoming statements from that user and pushes them to the user-given client endpoint.
-_NOTE: The webhooks are in a separate branch from master. For more information on our webhooks please visit [here](http://google.com)._
+
+By default webhooks are not enabled, if you wish to use them you need to set the settings config **USE_HOOKS** to **True**
 
 ## API
 
