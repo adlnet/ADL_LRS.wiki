@@ -1,9 +1,11 @@
+Nginx is a high-performance HTTP server and reverse proxy, as well as an IMAP/POP3 proxy server that in this case will be used for serving our static files. uWSGI is both a protocol and server that allows Python applications to communicate with web servers like Nginx. Using these tools with the LRS is a large step up from the development web server Django includes. It will allow faster processing of more data and is openly configurable to fit your needs.
+
 ### uWSGI
 To setup uWSGI:
 
 1. In your virtualenv: `(env)admin:~$ pip install uwsgi`
 
-2. Create a directory to keep your uWSGI .ini files (uWSGI Emperor refers to them as vassals). In this example we'll create it at ```/etc/uwsgi/vassals``` You will need to use sudo for admin privileges.
+2. Create a directory to keep your uWSGI .ini files (uWSGI Emperor refers to them as vassals). In this example we'll create it at ```/etc/uwsgi/vassals```. You will need to use sudo for admin privileges.
 
 3. Here is an example uwsgi .ini file that you can copy and paste into a file (lets call it lrs_uwsgi.ini) in the ```/etc/uwsgi/vassals``` directory. You will need to use sudo for admin privileges:
 
@@ -27,7 +29,7 @@ master = true
 http-socket = :8000
 daemonize = /path/to/logs/uwsgi/lrs_uwsgi.log
 ```
-NOTE: These are just example parameters you can set in the file. Include whatever parameters you need to for your system. A list of uWSGI config parameters can be found here [here](http://uwsgi-docs.readthedocs.org/en/latest/Options.html). Also, if you want to run multiple uWSGI instances, create a file for each one but make sure you change the http-socket parameter in each one and make sure they are all in the same directory. Your Nginx upstream section will have to also be adjusted to listen for each instance.
+**NOTE:** These are just example parameters you can set in the file. Include whatever parameters you need to for your system. A list of uWSGI config parameters can be found here [here](http://uwsgi-docs.readthedocs.org/en/latest/Options.html). Also, if you want to run multiple uWSGI instances, create a file for each one but make sure you change the http-socket parameter in each one and make sure they are all in the same directory. Your Nginx upstream section will have to also be adjusted to listen for each instance. For more info on uWSGI vassals, look [here](http://uwsgi-docs.readthedocs.io/en/latest/Emperor.html).
 
 ### Upstart
 
@@ -81,15 +83,15 @@ Copy and paste this config file for a basic LRS config (default.config):
 ```shell
 # The default server
 #
-upstream lrs_server {
-    server localhost:8000 fail_timeout=0;
+upstream lrs {
+    server localhost:8000;
     ip_hash;
 }
 server {
     listen 80;
-    add_header Strict-Transport-Security max-age=31536000;
+    server_name localhost;    
     charset utf-8;
-    server_name localhost;
+
     # full path to the project dir - the dir that contains the urls.py file
     root /path/to/ADL_LRS/adl_lrs;
     access_log /path/to/logs/nginx/nginx_access.log;
@@ -113,9 +115,7 @@ server {
         proxy_set_header X-Scheme $scheme;
         proxy_connect_timeout 10;
         proxy_read_timeout 10;
-        proxy_pass http://lrs_server;
-        #proxy_buffering off;
-        #proxy_pass http://lrs_server;
+        proxy_pass http://lrs;
     }
 
     location /static/ {
