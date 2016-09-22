@@ -29,23 +29,54 @@ For details and more in-depth documentation, visit the [celery docs](http://cele
              broker='amqp://<username_for_rabbitmq>:<password_for_rabbitmq>@localhost:5672/<vhost_name>',
              include=['lrs.tasks'])
     ```
-1. Configure /path/to/ADL_LRS/celeryd.conf
+1. Create supervisord.conf file in /path/to/ADL_LRS/
 
     ```
-    command=/path/to/env/bin/celery worker -A lrs --loglevel=INFO
+    [unix_http_server]
+    file=/tmp/supervisor.sock                       ; path to your socket file
 
-    directory=/path/to/ADL_LRS
-    
-    stdout_logfile=/path/to/logs/celery/celery-worker.log
-    stderr_logfile=/path/to/logs/celery/celery-worker-errors.log
+    [supervisord]
+    logfile=/path/to/logs/supervisord/supervisord.log ; CHANGE THIS PATH
+    childlogdir=/path/to/logs/supervisord/            ; CHANGE THIS PATH  
+    logfile_maxbytes=50MB                           ; maximum size of logfile before rotation
+    logfile_backups=10                              ; number of backed up logfiles
+    loglevel=info                                  ; info, debug, warn, trace
+    pidfile=/var/run/supervisord.pid                ; pidfile location
+    minfds=1024                                     ; number of startup file descriptors
+    minprocs=200                                    ; number of process descriptors
+
+    [rpcinterface:supervisor]
+    supervisor.rpcinterface_factory = supervisor.rpcinterface:make_main_rpcinterface
+
+    [supervisorctl]
+    serverurl=unix:///tmp/supervisor.sock         ; use a unix:// URL  for a unix socket
+
+    [program:celery]
+    ; Set full path to celery program if using virtualenv
+    command=/path/to/env/bin/celery worker -A lrs --loglevel=INFO ; CHANGE THIS PATH
 
 
-    ```
-1. Configure /path/to/ADL_LRS/supervisord.conf
+    directory=/path/to/ADL_LRS ; CHANGE THIS PATH
+    numprocs=1
+    stdout_logfile=/path/to/logs/celery/celery-worker.log        ; CHANGE THIS PATH
+    stderr_logfile=/path/to/logs/celery/celery-worker-errors.log ; CHANGE THIS PATH
+    autostart=true
+    autorestart=true
+    startsecs=10
 
-    ```
-    logfile=/path/to/logs/supervisord/supervisord.log
-    childlogdir=/path/to/logs/supervisord/
+    ; Need to wait for currently executing tasks to finish at shutdown.
+    ; Increase this if you have very long running tasks.
+    stopwaitsecs = 600
+
+    ; When resorting to send SIGKILL to the program to terminate it
+    ; send SIGKILL to its whole process group instead,
+    ; taking care of its children as well.
+    killasgroup=true
+
+    ; if rabbitmq is supervised, set its priority higher
+    ; so it starts first
+    priority=998
+
     ```
 
 1. Create upstart script in `/etc/init/` (our file will be called celerylrs.conf). You will need to use sudo for admin privileges.
