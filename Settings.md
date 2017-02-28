@@ -11,7 +11,6 @@ PORT: 5432
 
 
 [email]
-USE_EMAIL: False
 EMAIL_HOST: <email_host>
 EMAIL_PORT: 465
 EMAIL_HOST_USER: <email_host_user>
@@ -66,4 +65,4 @@ PASSWORD: <password_for_rabbitmq>
 VHOST: <vhost_name>
 ```
 
-_NOTE: You can set the email values if you wish. These are just for if any users forget their passwords. You don't not have to enable this and can leave USE_EMAIL as False._ 
+_NOTE: You can set the email values if you wish. These are just for if any users forget their passwords. You don't not have to enable this._ 
