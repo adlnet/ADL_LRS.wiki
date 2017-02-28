@@ -22,12 +22,13 @@ For details and more in-depth documentation, visit the [celery docs](http://cele
 ### Celery Setup
 For details and more in-depth documentation, visit the [celery docs](http://celery.readthedocs.org/en/latest/tutorials/daemonizing.html#supervisord).
 
-1. Configure /path/to/ADL_LRS/lrs/celery.py
+1. Configure /path/to/adl_lrs/settings.ini
     
     ```
-    app = Celery('lrs',
-             broker='amqp://<username_for_rabbitmq>:<password_for_rabbitmq>@localhost:5672/<vhost_name>',
-             include=['lrs.tasks'])
+    [ampq]
+    USERNAME: <username_for_rabbitmq>
+    PASSWORD: <password_for_rabbitmq>
+    VHOST: <vhost_name>
     ```
 1. Create supervisord.conf file in /path/to/ADL_LRS/
 
