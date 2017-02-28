@@ -11,6 +11,7 @@ PORT: 5432
 
 
 [email]
+USE_EMAIL: False
 EMAIL_HOST: <email_host>
 EMAIL_PORT: 465
 EMAIL_HOST_USER: <email_host_user>
@@ -55,15 +56,6 @@ The only values you HAVE TO SET during installation are:
 [database]
 USER: <db_owner_name> # Set user name and password for the database that was created earlier in the readme
 PASSWORD: <db_owner_password>
-
-[email] # Set these values to send reset password emails to your users if you wish
-SEND_EMAIL: False
-EMAIL_HOST: <email_host>
-EMAIL_PORT: 465
-EMAIL_HOST_USER: <email_host_user>
-EMAIL_HOST_PASSWORD: <email_host_user_password>
-EMAIL_USE_SSL: True
-EMAIL_TIMEOUT: 10
 
 [secrets]
 SECRET_KEY: v+m%^r0x)$_x8i3trn*duc6vd-yju0kx2b#9lk0sn2k^7cgyp5 # Make this unique and don't share it with anybody
