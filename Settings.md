@@ -65,3 +65,5 @@ USERNAME: <username_for_rabbitmq>
 PASSWORD: <password_for_rabbitmq>
 VHOST: <vhost_name>
 ```
+
+_NOTE: You can set the email values if you wish. These are just for if any users forget their passwords. You don't not have to enable this and can leave USE_EMAIL as False._ 
