@@ -62,6 +62,8 @@ SECRET_KEY: v+m%^r0x)$_x8i3trn*duc6vd-yju0kx2b#9lk0sn2k^7cgyp5 # Make this uniqu
 [ampq] # Set these later during the installation process when setting up RabbitMQ and Celery
 USERNAME: <username_for_rabbitmq>
 PASSWORD: <password_for_rabbitmq>
+HOST: localhost
+PORT: 5672
 VHOST: <vhost_name>
 ```
 
