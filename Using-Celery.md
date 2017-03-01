@@ -28,6 +28,8 @@ For details and more in-depth documentation, visit the [celery docs](http://cele
     [ampq]
     USERNAME: <username_for_rabbitmq>
     PASSWORD: <password_for_rabbitmq>
+    HOST: localhost
+    PORT: 5672
     VHOST: <vhost_name>
     ```
 1. Create supervisord.conf file in /path/to/ADL_LRS/
