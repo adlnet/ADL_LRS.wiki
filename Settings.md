@@ -11,12 +11,12 @@ PORT: 5432
 
 
 [email]
+EMAIL_BACKEND: django.core.mail.backends.smtp.EmailBackend
 EMAIL_HOST: <email_host>
 EMAIL_PORT: 465
 EMAIL_HOST_USER: <email_host_user>
 EMAIL_HOST_PASSWORD: <email_host_user_password>
 EMAIL_USE_SSL: True
-EMAIL_TIMEOUT: 10
 
 
 [debug]
