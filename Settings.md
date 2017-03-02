@@ -46,6 +46,8 @@ SECRET_KEY: v+m%^r0x)$_x8i3trn*duc6vd-yju0kx2b#9lk0sn2k^7cgyp5
 [ampq]
 USERNAME: lrs
 PASSWORD: password
+HOST: localhost
+PORT: 5672
 VHOST: lrs_vhost
   ```
 
