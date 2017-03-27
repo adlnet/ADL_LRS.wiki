@@ -108,10 +108,12 @@ For details and more in-depth documentation, visit the [celery docs](http://cele
     User=<Name of system user LRS is running under>
     WorkingDirectory=/path/to/ADL_LRS
     ExecStart=/path/to/env/bin/supervisord --nodaemon
-    Restart=on-failure
+    Restart=always
 
     [Install]
     WantedBy=multi-user.target
     ```
+    Then run `sudo systemctl daemon-reload` and `sudo systemctl enable celerylrs.service`.
+
     You can stop start/stop the celery tasks by typing `sudo systemctl {start|stop|restart} celerylrs`
     
