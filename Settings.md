@@ -40,7 +40,7 @@ LANGUAGE_CODE: en-US
 
 
 [secrets]
-SECRET_KEY: v+m%^r0x)$_x8i3trn*duc6vd-yju0kx2b#9lk0sn2k^7cgyp5
+SECRET_KEY: <whatever key you want-just a string of characters>
 
 
 [ampq]
