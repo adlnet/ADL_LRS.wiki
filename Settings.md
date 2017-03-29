@@ -42,13 +42,12 @@ LANGUAGE_CODE: en-US
 [secrets]
 SECRET_KEY: <whatever key you want-just a string of characters>
 
-
 [ampq]
-USERNAME: lrs
-PASSWORD: password
+USERNAME: <username_for_rabbitmq>
+PASSWORD: <password_for_rabbitmq>
 HOST: localhost
 PORT: 5672
-VHOST: lrs_vhost
+VHOST: <vhost_name>
   ```
 
 _NOTE: You can set the email values if you wish. These are just for if any users forget their passwords. You don't not have to enable this._ 
