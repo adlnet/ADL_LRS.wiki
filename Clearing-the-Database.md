@@ -23,6 +23,8 @@ This option is hit or miss.  If the LRS has <= 100,000 statements, then this mig
 ### The SQL Script
 The most performant way to clear data is to edit the SQL tables directly.  As this method will require access to both the LRS and the Postgres DB machines, it's useful to have two shells open and SSH'd into each.  
 
+**Note:** this script will not clear out *Agent* entries.  Those require a different script that excludes emails tied to LRS user accounts.
+
 Create or place this script onto whichever machine contains the Postgres DB as `clear.sql`:
 ```
 /* 
