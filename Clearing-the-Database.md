@@ -61,7 +61,7 @@ DELETE FROM adl_lrs_hook;
 ```
 You can then run this using:
 ```
-sudo –u postgres psql –d lrs –f clear.sql
+> sudo –u postgres psql –d lrs –f clear.sql
 ```
 Given the relational structure of the DB configuration, you may receive messages indicating that certain table entries could not be deleted because they are referenced in other tables.  As those definitions cannot be recursive, the caveman approach is to simply continue running the script until those messages stop appearing.
 
