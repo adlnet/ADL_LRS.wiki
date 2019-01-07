@@ -1,5 +1,3 @@
-## Clearing the Database
-
 The time will inevitably come when there is simply "too much" data in the LRS.  Exactly when you cross the "too much" line is up to your discretion, but we typically consider the 100,000 statement mark to be close.
 
 There are two ways to accomplish this, but you should **make sure the LRS has been paused during the procedure** and **restarted afterward**s using:
