@@ -21,7 +21,9 @@ Inside of `ADL_LRS/adl_lrs/management/commands`, there is a `clear_models.py` sc
 This option is hit or miss.  If the LRS has <= 100,000 statements, then this might not be a problem.  But, if the shell prints `Killed` then this method will not work.
 
 ### The SQL Script
-The most performant way to clear data is to edit the SQL tables directly.  Create or place this script onto whichever machine contains the Postgres DB as `clear.sql`:
+The most performant way to clear data is to edit the SQL tables directly.  As this method will require access to both the LRS and the Postgres DB machines, it's useful to have two shells open and SSH'd into each.  
+
+Create or place this script onto whichever machine contains the Postgres DB as `clear.sql`:
 ```
 /* 
 Script to clear out the ADL LRS
@@ -59,10 +61,12 @@ DELETE FROM oauth_provider_token;
 \echo "Clearing hooks ..."
 DELETE FROM adl_lrs_hook;
 ```
-You can then run this using:
+After you stop the LRS service (see above), you can then run this using:
 ```
 > sudo –u postgres psql –d lrs –f clear.sql
 ```
 Given the relational structure of the DB configuration, you may receive messages indicating that certain table entries could not be deleted because they are referenced in other tables.  As those definitions cannot be recursive, the caveman approach is to simply continue running the script until those messages stop appearing.
 
 Alternatively, we may need to just rearrange the deletion order to make it more elegant, but repeating the script will work.
+
+**Remember to restart the LRS service afterwards!**
