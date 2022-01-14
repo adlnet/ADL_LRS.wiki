@@ -29,14 +29,14 @@
   Create a `settings.ini` file and place it in the `adl_lrs` directory. Visit the [Settings](https://github.com/adlnet/ADL_LRS/wiki/Settings) wiki page to set it up.
 
 
-**Setup the environment**
+**Set Up the Environment**
 
     admin:ADL_LRS$ fab setup_env
     admin:ADL_LRS$ source ../env/bin/activate
     (env)admin:ADL_LRS$
 
 
-**Setup the LRS**
+**Set Up the LRS**
 
 This creates the top level folders, <b>logs</b> and <b>media</b> at the same level as the project folder, <b>ADL_LRS</b>. Throughout the readme and the other install guides for celery and nginx you will most likely want to direct any log files to the logs directory. Inside of <b>logs</b> there are directorys for <b>celery</b>, <b>supervisord</b>, <b>uwsgi</b> and <b>nginx</b>.
 
@@ -66,13 +66,11 @@ While still in the ADL_LRS directory, run:
 This starts a lightweight development web server on the local machine. By default, the server runs on port 8000 on the IP address 127.0.0.1. You can pass in an IP address and port number explicitly. This will serve your static files without setting up Nginx but must NOT be used for production purposes. Press `CTRL + C` to stop the server.
 
 
-Set your site domain
+**Set Your Site Domain**
 
   Visit the admin section of your website (/admin). Click Sites and you'll see the only entry is 'example.com'. (The key for this in the DB is 1 and it maps back to the SITE_ID value in settings). Change the domain and name to the domain you're going to use. If running locally it could be localhost:8000, or if production could be lrs.adlnet.gov (DON'T include the scheme here). Again, this does not change the domain it's running on; you want to set that up first then change this value to your domain name.
 
 Whenever you want to exit the virtual environment, just type `deactivate`.
-
-For other ways to start and run the LRS, please visit our Wiki.
 
 ## Test LRS
 
