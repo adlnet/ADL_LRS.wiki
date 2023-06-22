@@ -1,3 +1,76 @@
+## Installation (with Docker)
+
+Docker installation is the preferred method for deploying an instance of the ADL LRS, and we use this method for the live system.
+
+This project will create Docker containers for the following services:
+- A Django web service (the ADL LRS) with uWSGI.
+- An nginx proxy handling HTTP/HTTPS traffic on ports 80/443
+- Postgres DB (LRS information and user accounts)
+- RabbitMQ (enabling Celery and AMQP)
+- Redis (session management)
+
+### TL;DR
+1. `git clone https://github.com/adlnet/ADL_LRS`
+1. `cd ADL_LRS/docker`
+1. `cp .env.example .env` (see below)
+1. `cp settings.ini.example settings.ini` (see below)
+1. `sudo install-reqs.sh`
+1. `sudo init-ssl.sh localhost` (🌟 NEW)
+1. `sudo docker-compose up -d --build`
+
+### Populating the Config Files
+
+On the steps above, we create two config files called `.env` and `settings.ini`.  These files provide the necessary variables to the containers and are required for the systems to operate properly.  While most values can be left with their placeholders, things like `HOSTNAME`, `SMTP_*`, and `RECAPTCHA_*` values may need to be provided when standing up these systems in publicly accessible environments and some local environments.
+
+Finally, to create an admin user (only use once the LRS is available, **which can take awhile!**)
+```
+sudo create-admin.sh
+```
+
+### Setting up SSL
+The project includes a basic Certbot container for generating a proper SSL certificate from a publicly available domain.  To do this, run:
+```
+sudo ./certbot/generate.sh <your-domain-name>
+```
+This will retrieve a certificate and restart your nginx container to use it.  
+
+**Note: If this fails for any reason, you will need to restore the temporary SSL cert using:**
+```
+sudo ./init-ssl.sh <your-domain-name>
+```
+
+### Connecting to a different database
+To configure the database used by your LRS, refer to the `settings.ini` file and change the values under the `[database]` header accordingly.
+
+### Setting up SMTP
+With Google as your email provider, refer to the `settings.ini` file and change the values under the `[email]` header.
+
+With Office 365 or other email providers, be sure to enable TLS and not SSL.
+
+### Setting up a Site Name
+By default, Django projects use a default site name of `example.com` which isn't ideal for a live system.  To use an actual name:
+
+```
+sudo ./open-shell.sh
+```
+
+and then enter your Site info manually through the shell (type and enter each line):
+```
+from django.contrib.sites.models import Site
+site = Site.objects.create(domain='your.domain.com', name='Your Site Name')
+site.save()
+```
+
+Then update your `settings.ini` to change the `SITE_ID` to `2`
+
+```
+[site]
+SITE_ID: 2
+```
+
+Simplifying this process would be a welcome contribution.
+
+
 ## Installation (without Docker)
 
 **Install Postgres**
