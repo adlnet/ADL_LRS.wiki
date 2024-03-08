@@ -12,7 +12,7 @@ This project will create Docker containers for the following services:
 ### TL;DR
 1. `git clone https://github.com/adlnet/ADL_LRS`
 1. `cd ADL_LRS`
-1. `sudo bash ./install-lint.sh`
+1. `sudo bash ./install-lint.sh` (🌟 NEW)
 1. `cd ADL_LRS/docker`
 1. `cp .env.example .env` (see below)
 1. `cp settings.ini.example settings.ini` (see below)
